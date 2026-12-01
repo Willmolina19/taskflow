@@ -91,6 +91,3 @@ describe('Cliente API de TaskFlow', () => {
   });
 });
 
-it('demostracion de fallo en frontend', () => {
-  expect(2 + 2).toBe(5);
-});
