@@ -33,3 +33,8 @@ describe('Modelo Tarea', () => {
     expect(tarea.validateSync()).toBeUndefined();
   });
 });
+
+//para provocar fallo
+it('demostracion de bloqueo CI', () => {
+  expect(true).toBe(false);
+});
