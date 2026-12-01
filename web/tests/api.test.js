@@ -90,3 +90,7 @@ describe('Cliente API de TaskFlow', () => {
       .rejects.toThrow('Titulo obligatorio');
   });
 });
+
+it('demostracion de fallo en frontend', () => {
+  expect(2 + 2).toBe(5);
+});
