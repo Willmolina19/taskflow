@@ -1,6 +1,7 @@
 const { Router } = require('express');
 const { isValidObjectId } = require('mongoose');
 const Tarea = require('../models/Tarea');
+const logger = require('../config/logger');
 
 const router = Router();
 
@@ -48,8 +49,19 @@ router.delete('/:id', validarId, async (req, res, next) => {
 });
 
 router.use((err, req, res, next) => {
-  console.error('[taskflow-api]', err.message);
-  res.status(err.name === 'ValidationError' ? 400 : 500).json({ error: err.message });
+  if (err.name === 'ValidationError') {
+    logger.warn('Error de validacion de tarea');
+
+    return res.status(400).json({
+      error: 'Datos de tarea invalidos'
+    });
+  }
+
+  logger.error('Error interno al procesar tarea');
+
+  return res.status(500).json({
+    error: 'Error interno del servidor'
+  });
 });
 
 module.exports = router;
